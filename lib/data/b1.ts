@@ -1,0 +1,332 @@
+import type { TopicDef } from "../types";
+import { c, t } from "./helpers";
+
+export const b1: TopicDef[] = [
+  {
+    id: "adjektivendungen",
+    level: "B1",
+    lesson: [
+      {
+        type: "table",
+        title: "After der / die / das",
+        head: ["", "Maskulin", "Feminin", "Neutrum", "Plural"],
+        rows: [
+          ["Nominativ", "der neue Mann", "die neue Frau", "das neue Kind", "die neuen Kinder"],
+          ["Akkusativ", "den neuen Mann", "die neue Frau", "das neue Kind", "die neuen Kinder"],
+          ["Dativ", "dem neuen Mann", "der neuen Frau", "dem neuen Kind", "den neuen Kindern"],
+          ["Genitiv", "des neuen Mannes", "der neuen Frau", "des neuen Kindes", "der neuen Kinder"],
+        ],
+        note: "Only two endings: -e and -en. -e appears in Nominativ singular and in Akkusativ feminine and neuter.",
+      },
+      {
+        type: "table",
+        title: "After ein / kein / mein",
+        head: ["", "Maskulin", "Feminin", "Neutrum", "Plural (kein)"],
+        rows: [
+          ["Nominativ", "ein neuer Mann", "eine neue Frau", "ein neues Kind", "keine neuen Kinder"],
+          ["Akkusativ", "einen neuen Mann", "eine neue Frau", "ein neues Kind", "keine neuen Kinder"],
+          ["Dativ", "einem neuen Mann", "einer neuen Frau", "einem neuen Kind", "keinen neuen Kindern"],
+          ["Genitiv", "eines neuen Mannes", "einer neuen Frau", "eines neuen Kindes", "keiner neuen Kinder"],
+        ],
+        note: "Where ein has no ending (Nominativ masculine, Nominativ and Akkusativ neuter), the adjective shows the gender: -er, -es.",
+      },
+      {
+        type: "table",
+        title: "Without an article",
+        head: ["", "Maskulin", "Feminin", "Neutrum", "Plural"],
+        rows: [
+          ["Nominativ", "kalter Kaffee", "kalte Milch", "kaltes Wasser", "kalte Getränke"],
+          ["Akkusativ", "kalten Kaffee", "kalte Milch", "kaltes Wasser", "kalte Getränke"],
+        ],
+      },
+      { type: "tip", body: "Shortcut: in the Dativ (singular) and everywhere the article already shows the case, the adjective ends in -en or -e. The adjective only does extra work when the article gives no information." },
+    ],
+  },
+  {
+    id: "konjunktiv-2",
+    level: "B1",
+    lesson: [
+      {
+        type: "table",
+        title: "Konjunktiv II of common verbs",
+        head: ["Infinitiv", "ich / er", "du", "wir / sie"],
+        rows: [
+          ["sein", "wäre", "wärst", "wären"],
+          ["haben", "hätte", "hättest", "hätten"],
+          ["werden", "würde", "würdest", "würden"],
+          ["können", "könnte", "könntest", "könnten"],
+          ["müssen", "müsste", "müsstest", "müssten"],
+        ],
+        note: "For most other verbs use würde + infinitive: Ich würde gehen.",
+      },
+      {
+        type: "table",
+        title: "When to use it",
+        head: ["Use", "Example"],
+        rows: [
+          ["Unreal condition", "Wenn ich mehr Zeit hätte, würde ich mehr lesen."],
+          ["Wish", "Ich wäre gern reich."],
+          ["Polite request", "Könnten Sie mir bitte helfen?"],
+          ["Advice", "An deiner Stelle würde ich das nicht machen."],
+          ["Unreal past", "Wenn er das gewusst hätte, wäre er gekommen."],
+        ],
+        note: "Unreal past: hätte or wäre + Partizip II.",
+      },
+    ],
+  },
+  {
+    id: "relativsaetze",
+    level: "B1",
+    lesson: [
+      {
+        type: "table",
+        title: "Relative pronouns",
+        head: ["", "Nominativ", "Akkusativ", "Dativ", "Genitiv"],
+        cases: [null, "nom", "akk", "dat", "gen"],
+        rows: [
+          ["Maskulin", "der", "den", "dem", "dessen"],
+          ["Feminin", "die", "die", "der", "deren"],
+          ["Neutrum", "das", "das", "dem", "dessen"],
+          ["Plural", "die", "die", "denen", "deren"],
+        ],
+      },
+      {
+        type: "flow",
+        title: "Building a relative clause",
+        steps: [
+          { ask: "What is the noun the clause refers to? Take its gender and number.", yes: "e.g. der Mann → masculine singular" },
+          { ask: "What role does the pronoun play inside the clause (subject, object, after a preposition)?", yes: "that decides the case" },
+          { ask: "Is there a preposition?", yes: "it comes before the pronoun: mit dem, für die" },
+        ],
+        end: "Put the conjugated verb at the end and separate the clause with commas.",
+      },
+      {
+        type: "examples",
+        items: [
+          { de: "Das ist der Mann, der neben mir wohnt.", en: "That is the man who lives next to me.", note: "subject → Nominativ" },
+          { de: "Das ist die Frau, die ich gestern gesehen habe.", en: "That is the woman I saw yesterday.", note: "object → Akkusativ" },
+          { de: "Das ist der Mann, mit dem ich arbeite.", en: "That is the man I work with.", note: "mit + Dativ" },
+          { de: "Das ist die Kollegin, deren Auto kaputt ist.", en: "That is the colleague whose car is broken.", note: "Genitiv: deren" },
+        ],
+      },
+    ],
+    questions: [
+      c("r7", "Das ist der Mann, mit ___ ich arbeite.", ["dem", "den", "der", "denen"], "dem", "mit takes the Dativ. Mann is masculine: dem.", "dat"),
+      c("r8", "Die Kollegen, mit ___ ich arbeite, sind nett.", ["den", "denen", "dem", "die"], "denen", "mit takes the Dativ. In the plural the relative pronoun is denen.", "dat"),
+    ],
+  },
+  {
+    id: "passiv",
+    level: "B1",
+    lesson: [
+      {
+        type: "table",
+        title: "Passiv in different tenses",
+        head: ["Tense", "Pattern", "Example"],
+        rows: [
+          ["Präsens", "wird / werden + Partizip II", "Das Auto wird repariert."],
+          ["Präteritum", "wurde / wurden + Partizip II", "Das Haus wurde 1990 gebaut."],
+          ["Perfekt", "ist / sind + Partizip II + worden", "Das Paket ist geliefert worden."],
+          ["With modal verb", "modal + Partizip II + werden", "Das Problem muss gelöst werden."],
+        ],
+      },
+      {
+        type: "table",
+        title: "Active to passive",
+        head: ["Active", "Passive"],
+        rows: [
+          ["Der Mechaniker repariert das Auto.", "Das Auto wird (vom Mechaniker) repariert."],
+          ["Man baut hier ein Haus.", "Hier wird ein Haus gebaut."],
+        ],
+        note: "The Akkusativ object of the active sentence becomes the subject. The doer is optional: von + Dativ for people, durch for means.",
+      },
+      { type: "warn", body: "Compare: Das Fenster wird geöffnet (the process) and Das Fenster ist geöffnet (the result: it is open now)." },
+    ],
+  },
+  {
+    id: "praeteritum",
+    level: "B1",
+    title: "Präteritum",
+    summary: "war, hatte, ging, machte: the written past tense.",
+    rule: [
+      "Präteritum is the past tense of written German (stories, news) and is used for sein, haben and modal verbs also in speech.",
+      "Regular verbs: stem + -te: machen → machte. Irregular verbs change the stem: gehen → ging.",
+      "Endings: ich and er/sie/es have none for irregular verbs (ich ging, er ging).",
+    ],
+    lesson: [
+      {
+        type: "table",
+        title: "sein, haben and modal verbs",
+        head: ["Person", "sein", "haben", "können", "müssen", "wollen"],
+        rows: [
+          ["ich", "war", "hatte", "konnte", "musste", "wollte"],
+          ["du", "warst", "hattest", "konntest", "musstest", "wolltest"],
+          ["er / sie / es", "war", "hatte", "konnte", "musste", "wollte"],
+          ["wir", "waren", "hatten", "konnten", "mussten", "wollten"],
+          ["ihr", "wart", "hattet", "konntet", "musstet", "wolltet"],
+          ["sie / Sie", "waren", "hatten", "konnten", "mussten", "wollten"],
+        ],
+      },
+      {
+        type: "table",
+        title: "Regular and irregular verbs",
+        head: ["Infinitiv", "Präteritum (er)", "Type"],
+        rows: [
+          ["machen", "machte", "regular: stem + -te"],
+          ["spielen", "spielte", "regular"],
+          ["arbeiten", "arbeitete", "regular, stem on -t adds -e"],
+          ["gehen", "ging", "irregular"],
+          ["kommen", "kam", "irregular"],
+          ["sehen", "sah", "irregular"],
+          ["lesen", "las", "irregular"],
+          ["fahren", "fuhr", "irregular"],
+          ["bleiben", "blieb", "irregular"],
+        ],
+      },
+      { type: "tip", body: "Use Perfekt when you talk about something that happened, and Präteritum when you tell or write a story. For sein, haben and modals, Präteritum is normal in both." },
+    ],
+    questions: [
+      t("pt1", "Gestern ___ ich krank. (sein)", "Präteritum, ich", "war", "sein → ich war."),
+      t("pt2", "Wir ___ keine Zeit. (haben)", "Präteritum, wir", "hatten", "haben → wir hatten."),
+      t("pt3", "Er ___ gestern arbeiten. (müssen)", "Präteritum, er", "musste", "müssen → er musste (no Umlaut in the Präteritum)."),
+      t("pt4", "Sie ___ nach Hause. (gehen)", "Präteritum, sie (she)", "ging", "gehen is irregular: ging."),
+      t("pt5", "Ich ___ ein Buch. (lesen)", "Präteritum, ich", "las", "lesen is irregular: las."),
+      t("pt6", "Wir ___ im Park. (spielen)", "Präteritum, wir", "spielten", "Regular verb: stem + -te + -n for wir: spielten."),
+    ],
+  },
+  {
+    id: "reflexive-verben",
+    level: "B1",
+    title: "Reflexive Verben",
+    summary: "sich freuen, sich interessieren: with the right pronoun and preposition.",
+    rule: [
+      "Reflexive verbs need a reflexive pronoun that matches the subject: ich freue mich, du freust dich, er freut sich.",
+      "Most reflexive pronouns are Akkusativ. If another Akkusativ object is present, the reflexive pronoun is Dativ: Ich wasche mir die Hände.",
+      "Many reflexive verbs come with a fixed preposition: sich interessieren für, sich freuen auf/über, sich erinnern an.",
+    ],
+    lesson: [
+      {
+        type: "table",
+        title: "Reflexive pronouns",
+        head: ["Person", "Akkusativ", "Dativ"],
+        cases: [null, "akk", "dat"],
+        rows: [
+          ["ich", "mich", "mir"],
+          ["du", "dich", "dir"],
+          ["er / sie / es", "sich", "sich"],
+          ["wir", "uns", "uns"],
+          ["ihr", "euch", "euch"],
+          ["sie / Sie", "sich", "sich"],
+        ],
+      },
+      {
+        type: "table",
+        title: "Verbs with prepositions",
+        head: ["Verb", "Preposition", "Case", "Example"],
+        rows: [
+          ["sich interessieren", "für", "Akkusativ", "Ich interessiere mich für Musik."],
+          ["sich freuen", "auf (future)", "Akkusativ", "Ich freue mich auf den Urlaub."],
+          ["sich freuen", "über (present, past)", "Akkusativ", "Ich freue mich über das Geschenk."],
+          ["sich erinnern", "an", "Akkusativ", "Sie erinnert sich an ihre Kindheit."],
+          ["sich treffen", "mit", "Dativ", "Wir treffen uns mit Freunden."],
+        ],
+      },
+      { type: "tip", body: "Dativ reflexive pronoun: it answers 'for whom?' and appears with body parts and a second object: Ich putze mir die Zähne." },
+    ],
+    questions: [
+      c("rv1", "Ich interessiere ___ für Musik.", ["mich", "mir", "sich", "dich"], "mich", "ich → mich (Akkusativ reflexive pronoun).", "akk"),
+      c("rv2", "Er freut ___ auf den Urlaub.", ["mich", "sich", "ihn", "ihm"], "sich", "er → sich.", "akk"),
+      c("rv3", "Wir treffen ___ morgen.", ["uns", "sich", "euch", "mir"], "uns", "wir → uns.", "akk"),
+      c("rv4", "Ich wasche ___ die Hände.", ["mich", "mir", "sich", "dir"], "mir", "There is already an Akkusativ object (die Hände), so the reflexive pronoun is Dativ: mir.", "dat"),
+      t("rv5", "Ich interessiere mich ___ Politik.", "preposition", "für", "sich interessieren für + Akkusativ."),
+      t("rv6", "Sie erinnert sich ___ ihre Kindheit.", "preposition", "an", "sich erinnern an + Akkusativ."),
+    ],
+  },
+  {
+    id: "konnektoren",
+    level: "B1",
+    title: "Konnektoren",
+    summary: "weil, denn, deshalb, obwohl, wenn, als: what each does to the word order.",
+    rule: [
+      "Position 0 (no change): und, aber, oder, denn, sondern. The verb stays in position 2.",
+      "Adverbs (position 1, then the verb): deshalb, deswegen, darum, trotzdem, außerdem.",
+      "Subordinating conjunctions (verb at the end): weil, dass, obwohl, wenn, als, ob, damit, bevor, nachdem, während.",
+      "wenn = whenever / if. als = one single event in the past.",
+    ],
+    lesson: [
+      {
+        type: "table",
+        title: "Three groups and their word order",
+        head: ["Group", "Words", "Example"],
+        rows: [
+          ["Position 0", "und, aber, oder, denn, sondern", "Ich bleibe zu Hause, denn ich bin krank."],
+          ["Adverb", "deshalb, deswegen, trotzdem, außerdem", "Ich bin krank, deshalb bleibe ich zu Hause."],
+          ["Subordinating", "weil, dass, obwohl, wenn, als, ob, damit", "Ich bleibe zu Hause, weil ich krank bin."],
+        ],
+      },
+      {
+        type: "table",
+        title: "Meaning",
+        head: ["Word", "Meaning"],
+        rows: [
+          ["weil / denn / deshalb", "reason / result"],
+          ["obwohl / trotzdem", "contrast (although / nevertheless)"],
+          ["wenn", "whenever, if, every time"],
+          ["als", "when, one past event: Als ich Kind war, …"],
+          ["damit", "purpose with a different subject"],
+        ],
+      },
+      { type: "warn", body: "denn does NOT send the verb to the end: denn ich bin müde. weil does: weil ich müde bin." },
+    ],
+    questions: [
+      c("kn1", "Ich bleibe zu Hause, ___ ich krank bin.", ["weil", "denn", "deshalb", "trotzdem"], "weil", "The verb is at the end (bin), so a subordinating conjunction is needed: weil."),
+      c("kn2", "Ich bin krank, ___ bleibe ich zu Hause.", ["weil", "denn", "deshalb", "obwohl"], "deshalb", "The verb (bleibe) follows directly after the connector, so it is an adverb: deshalb."),
+      c("kn3", "Ich gehe spazieren, ___ es regnet.", ["obwohl", "deshalb", "denn", "und"], "obwohl", "Contrast with the verb at the end: obwohl."),
+      c("kn4", "Which sentence is correct?", ["Ich komme nicht, denn ich bin müde.", "Ich komme nicht, denn ich müde bin."], "Ich komme nicht, denn ich bin müde.", "denn does not change the word order."),
+      c("kn5", "___ ich ein Kind war, wohnte ich in Dhaka.", ["Wenn", "Als", "Ob", "Dass"], "Als", "One past situation: als."),
+      t("kn6", "Immer ___ ich Zeit habe, lese ich.", "wenn or als?", "wenn", "A repeated event ('whenever') uses wenn."),
+    ],
+  },
+  {
+    id: "infinitiv-zu",
+    level: "B1",
+    title: "Infinitiv mit zu",
+    summary: "um … zu, ohne … zu, damit, and verbs that take zu.",
+    rule: [
+      "um … zu expresses purpose when the subject is the same in both parts: Ich lerne Deutsch, um in Deutschland zu studieren.",
+      "If the subjects differ, use damit with a full clause: Sie hilft ihm, damit er die Prüfung besteht.",
+      "ohne … zu = without doing something; (an)statt … zu = instead of doing something.",
+      "zu stands before the infinitive, or between prefix and verb for separable verbs: aufzustehen.",
+      "No zu after modal verbs: Ich kann heute kommen.",
+    ],
+    lesson: [
+      {
+        type: "table",
+        title: "Patterns",
+        head: ["Pattern", "Meaning", "Example"],
+        rows: [
+          ["um … zu", "in order to", "Ich lerne Deutsch, um zu studieren."],
+          ["ohne … zu", "without", "Er geht, ohne sich zu verabschieden."],
+          ["(an)statt … zu", "instead of", "Er schläft, statt zu lernen."],
+          ["Lust / Zeit haben … zu", "to feel like / have time", "Ich habe keine Lust, früh aufzustehen."],
+          ["es ist wichtig … zu", "it is important to", "Es ist wichtig, regelmäßig zu üben."],
+        ],
+      },
+      {
+        type: "table",
+        title: "Verbs often followed by zu",
+        head: ["Verbs"],
+        rows: [["versuchen, vergessen, anfangen, aufhören, beginnen, planen, hoffen, vorhaben"]],
+      },
+      { type: "warn", body: "After modal verbs (können, müssen, wollen …) and after gehen/bleiben/lassen there is no zu: Ich muss arbeiten." },
+    ],
+    questions: [
+      c("iz1", "Ich lerne Deutsch, ___ in Deutschland zu studieren.", ["um", "damit", "ohne", "weil"], "um", "Same subject and purpose: um … zu."),
+      t("iz2", "Er hat vergessen, die Tür ___ schließen.", "one word", "zu", "vergessen takes the zu-Infinitiv: die Tür zu schließen."),
+      t("iz3", "Ich habe keine Lust, früh ___. (aufstehen, zu-Infinitiv)", "one word", "aufzustehen", "With separable verbs zu goes between prefix and verb: aufzustehen."),
+      c("iz4", "Which sentence is correct?", ["Ich kann heute kommen.", "Ich kann heute zu kommen."], "Ich kann heute kommen.", "No zu after a modal verb."),
+      c("iz5", "Sie hilft ihm, ___ er die Prüfung besteht.", ["um", "damit", "dass", "ob"], "damit", "Different subjects (sie and er): damit with a full clause."),
+      c("iz6", "Er geht, ___ sich zu verabschieden.", ["ohne", "um", "damit", "statt"], "ohne", "ohne … zu = without doing something."),
+    ],
+  },
+];

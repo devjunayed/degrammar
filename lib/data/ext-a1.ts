@@ -1,0 +1,243 @@
+import type { TopicDef } from "../types";
+import { c, t } from "./helpers";
+
+export const extA1: TopicDef[] = [
+  {
+    id: "possessivartikel",
+    level: "A1",
+    title: "Possessivartikel",
+    summary: "mein, dein, sein, ihr: who owns what.",
+    rule: [
+      "Possessive articles: mein, dein, sein, ihr, unser, euer, ihr, Ihr.",
+      "They are declined like ein/kein: mein Vater (Nom), meinen Vater (Akk), meine Mutter, mein Kind, meine Eltern.",
+      "sein = his/its, ihr = her/their, Ihr = your (formal).",
+    ],
+    lesson: [
+      { type: "short", body: "Possessive articles show the owner and take the same endings as ein and kein." },
+      {
+        type: "table",
+        title: "Owner → article",
+        head: ["Owner", "Article", "Example"],
+        rows: [
+          ["ich", "mein", "mein Bruder"],
+          ["du", "dein", "dein Auto"],
+          ["er / es", "sein", "sein Haus"],
+          ["sie (she)", "ihr", "ihr Buch"],
+          ["wir", "unser", "unser Lehrer"],
+          ["ihr", "euer", "euer Zimmer"],
+          ["sie (they)", "ihr", "ihre Kinder"],
+          ["Sie (formal)", "Ihr", "Ihr Name"],
+        ],
+      },
+      {
+        type: "table",
+        title: "Endings (shown with mein)",
+        head: ["", "Maskulin", "Feminin", "Neutrum", "Plural"],
+        cases: [null, "nom", "nom", "nom", "nom"],
+        rows: [
+          ["Nominativ", "mein", "meine", "mein", "meine"],
+          ["Akkusativ", "meinen", "meine", "mein", "meine"],
+          ["Dativ", "meinem", "meiner", "meinem", "meinen (+n)"],
+          ["Genitiv", "meines", "meiner", "meines", "meiner"],
+        ],
+      },
+      {
+        type: "examples",
+        title: "In sentences",
+        items: [
+          { de: "Das ist {nom:mein Bruder}.", en: "That is my brother." },
+          { de: "Ich besuche {akk:meinen Bruder}.", en: "I visit my brother." },
+          { de: "Ich helfe {dat:meinem Bruder}.", en: "I help my brother." },
+          { de: "Das ist das Auto {gen:meines Bruders}.", en: "That is my brother's car." },
+        ],
+      },
+      { type: "warn", body: "euer drops its e before an ending: euer Haus, but eure Mutter and euren Vater." },
+    ],
+    questions: [
+      c("po1", "Das ist ___ Bruder. (ich)", ["mein", "meine", "meinen", "meinem"], "mein", "Bruder is masculine, Nominativ: mein.", "nom"),
+      c("po2", "Ich besuche ___ Eltern. (ich)", ["mein", "meine", "meinen", "meiner"], "meine", "Eltern is plural; Akkusativ plural: meine.", "akk"),
+      c("po3", "Er liebt ___ Frau. (er)", ["sein", "seine", "ihre", "seinen"], "seine", "The owner is er → sein-; Frau is feminine → seine.", "akk"),
+      c("po4", "Sie hilft ___ Mutter. (sie, she)", ["ihr", "ihre", "ihrer", "ihrem"], "ihrer", "The owner is sie → ihr-; helfen takes the Dativ; Mutter is feminine → ihrer.", "dat"),
+      t("po5", "Wir besuchen ___ Lehrer. (wir)", "unser + ending", "unseren", "Lehrer is masculine, Akkusativ → unseren.", "akk"),
+      c("po6", "Wo ist ___ Auto? (du)", ["dein", "deine", "deinen", "deinem"], "dein", "Auto is neuter, Nominativ → dein.", "nom"),
+    ],
+  },
+  {
+    id: "aussagesatz-frage",
+    level: "A1",
+    title: "Aussage und Frage",
+    summary: "Statements, W-questions, yes/no questions, ja/nein/doch.",
+    rule: [
+      "Statement: the verb is in position 2.",
+      "W-question: question word, then the verb, then the subject.",
+      "Yes/no question: the verb is in position 1.",
+      "doch answers a negative question with yes: Kommst du nicht? Doch, ich komme.",
+    ],
+    lesson: [
+      { type: "short", body: "The verb is the anchor: position 2 in statements and W-questions, position 1 in yes/no questions." },
+      {
+        type: "slots",
+        title: "Three sentence types",
+        rows: [
+          { label: "Statement", cells: [{ t: "Ich", role: "nom", tag: "Position 1" }, { t: "wohne", role: "verb", tag: "Position 2" }, { t: "in Berlin", role: "place" }] },
+          { label: "W-question", cells: [{ t: "Wo", role: "conj", tag: "Question word" }, { t: "wohnst", role: "verb", tag: "Position 2" }, { t: "du?", role: "nom" }] },
+          { label: "Yes/no question", cells: [{ t: "Wohnst", role: "verb", tag: "Position 1" }, { t: "du", role: "nom" }, { t: "in Berlin?", role: "place" }] },
+        ],
+      },
+      {
+        type: "table",
+        title: "ja, nein or doch?",
+        head: ["Question", "Say yes", "Say no"],
+        rows: [
+          ["Kommst du?", "Ja, ich komme.", "Nein, ich komme nicht."],
+          ["Kommst du nicht?", "{key:Doch}, ich komme.", "Nein, ich komme nicht."],
+        ],
+        note: "doch = yes to a negative question.",
+      },
+      {
+        type: "compare",
+        title: "Right and wrong",
+        rows: [
+          { good: "{conj:Wo} {verb:wohnst} du?", bad: "Wo du wohnst?", why: "In a direct question the verb follows the question word." },
+          { good: "Am Montag {verb:habe} ich Zeit.", bad: "Am Montag ich habe Zeit.", why: "The verb stays in position 2." },
+        ],
+      },
+    ],
+    questions: [
+      c("af1", "Which sentence is correct?", ["Wo wohnst du?", "Wo du wohnst?", "Wohnst wo du?"], "Wo wohnst du?", "W-question: question word + verb + subject."),
+      c("af2", "Which sentence is correct?", ["Kommst du morgen?", "Du morgen kommst?", "Morgen du kommst?"], "Kommst du morgen?", "A yes/no question starts with the verb."),
+      c("af3", "___, ich komme gleich. (answer to: 'Kommst du nicht?')", ["Ja", "Nein", "Doch"], "Doch", "doch contradicts a negative question."),
+      c("af4", "Which sentence is correct?", ["Am Montag habe ich Zeit.", "Am Montag ich habe Zeit.", "Am Montag Zeit habe ich."], "Am Montag habe ich Zeit.", "The verb stays in position 2; the subject moves behind it."),
+      t("af5", "___ du gern Kaffee? (trinken)", "du-form, question starts with the verb", "trinkst", "Yes/no question: Trinkst du gern Kaffee?"),
+      c("af6", "Wann ___ du nach Hause?", ["gehst", "gehe", "geht", "gehen"], "gehst", "Question word, then the verb in the du-form."),
+    ],
+  },
+  {
+    id: "imperativ",
+    level: "A1",
+    title: "Imperativ",
+    summary: "Komm! Kommt! Kommen Sie!",
+    rule: [
+      "du-form: stem without -st, no pronoun: Komm! Mach!",
+      "ihr-form: same as the Präsens: Kommt! Macht!",
+      "Sie-form: infinitive + Sie: Kommen Sie!",
+      "Verbs that change e → i/ie keep it: Sprich! Lies! Nimm! Fahren has no Umlaut: Fahr! sein: Sei! Seid! Seien Sie!",
+    ],
+    lesson: [
+      { type: "short", body: "Drop the pronoun and use the bare verb for du, the Präsens form for ihr, and the infinitive + Sie for Sie." },
+      {
+        type: "table",
+        title: "Imperativ forms",
+        head: ["Infinitiv", "du", "ihr", "Sie"],
+        rows: [
+          ["kommen", "Komm!", "Kommt!", "Kommen Sie!"],
+          ["warten", "Warte!", "Wartet!", "Warten Sie!"],
+          ["sprechen", "Sprich!", "Sprecht!", "Sprechen Sie!"],
+          ["lesen", "Lies!", "Lest!", "Lesen Sie!"],
+          ["fahren", "Fahr!", "Fahrt!", "Fahren Sie!"],
+          ["sein", "Sei!", "Seid!", "Seien Sie!"],
+          ["aufstehen", "Steh auf!", "Steht auf!", "Stehen Sie auf!"],
+        ],
+        note: "Stems on -t or -d add -e in the du-form: Warte! Arbeite!",
+      },
+      {
+        type: "compare",
+        title: "Right and wrong",
+        rows: [
+          { good: "{verb:Steh} auf!", bad: "Aufstehe!", why: "Separable prefix goes to the end." },
+          { good: "{verb:Sprich} bitte langsam!", bad: "Sprech bitte langsam!", why: "sprechen keeps its vowel change: sprich." },
+        ],
+      },
+    ],
+    questions: [
+      t("im1", "___ bitte leise! (sein, du)", "du-Imperativ", "Sei", "sein → Sei!"),
+      t("im2", "___ bitte das Fenster auf! (aufmachen, du)", "du-Imperativ", "Mach", "aufmachen → Mach auf!"),
+      t("im3", "___ bitte den Text! (lesen, du)", "du-Imperativ", "Lies", "lesen → Lies! (e → ie)."),
+      t("im4", "___ Sie bitte hier! (warten)", "Sie-Imperativ", "Warten", "Sie-form: infinitive + Sie."),
+      c("im5", "Which is the ihr-Imperativ of 'kommen'?", ["Komm!", "Kommt!", "Kommen!", "Kommst!"], "Kommt!", "ihr-Imperativ = ihr-form without ihr."),
+      t("im6", "___ bitte langsam! (sprechen, du)", "du-Imperativ", "Sprich", "sprechen → Sprich!"),
+    ],
+  },
+  {
+    id: "plural",
+    level: "A1",
+    title: "Plural der Nomen",
+    summary: "Die Tage, die Kinder, die Frauen, die Autos.",
+    rule: [
+      "There are five plural patterns: -e, -er, -(e)n, -s and no ending. Many add an Umlaut.",
+      "Feminine nouns on -e, -ung, -heit, -keit take -n/-en: die Lampe → die Lampen, die Wohnung → die Wohnungen.",
+      "Foreign words and many short forms take -s: das Auto → die Autos.",
+      "Always learn the plural with the noun. The plural article is always die.",
+    ],
+    lesson: [
+      { type: "short", body: "No single rule covers every noun: learn the plural form together with the noun." },
+      {
+        type: "table",
+        title: "The patterns",
+        head: ["Ending", "Singular", "Plural"],
+        rows: [
+          ["-e", "der Tag, der Hund", "die Tage, die Hunde"],
+          ["-e + Umlaut", "die Stadt, der Sohn", "die Städte, die Söhne"],
+          ["-er (+ Umlaut)", "das Kind, das Buch, das Haus", "die Kinder, die Bücher, die Häuser"],
+          ["-(e)n", "die Frau, die Wohnung, die Uhr", "die Frauen, die Wohnungen, die Uhren"],
+          ["-s", "das Auto, das Hotel", "die Autos, die Hotels"],
+          ["no ending", "der Lehrer, das Zimmer", "die Lehrer, die Zimmer"],
+          ["Umlaut only", "der Apfel, die Mutter", "die Äpfel, die Mütter"],
+        ],
+        note: "Dativ plural adds -n if the plural does not already end in -n or -s: mit den Kindern.",
+      },
+      { type: "tip", body: "Most feminine nouns take -n or -en. That one rule gets you far." },
+    ],
+    questions: [
+      t("pl1", "das Kind → die ___", "plural", "Kinder", "-er pattern."),
+      t("pl2", "die Frau → die ___", "plural", "Frauen", "Feminine nouns usually take -en."),
+      t("pl3", "das Auto → die ___", "plural", "Autos", "Foreign words take -s."),
+      t("pl4", "der Apfel → die ___", "plural", "Äpfel", "Umlaut only."),
+      c("pl5", "Plural of 'die Stadt':", ["Stadte", "Städte", "Städten", "Stadts"], "Städte", "-e with Umlaut."),
+      c("pl6", "Plural of 'der Lehrer':", ["Lehrers", "Lehrern", "Lehrer", "Lehrere"], "Lehrer", "Nouns on -er mostly have no plural ending."),
+    ],
+  },
+  {
+    id: "zeitpraepositionen",
+    level: "A1",
+    title: "Zeit: um, am, im",
+    summary: "um 8 Uhr, am Montag, im Mai.",
+    rule: [
+      "um + clock time: um 8 Uhr, um halb neun.",
+      "am + day, date, part of the day: am Montag, am 5. Mai, am Abend, am Wochenende.",
+      "im + month and season: im Mai, im Sommer.",
+      "in der Nacht (not am Nacht).",
+    ],
+    lesson: [
+      { type: "short", body: "um = clock time, am = days and dates, im = months and seasons." },
+      {
+        type: "table",
+        title: "Which preposition?",
+        head: ["Preposition", "Use for", "Examples"],
+        rows: [
+          ["{prep:um}", "clock time", "um 7 Uhr, um halb acht"],
+          ["{prep:am}", "days, dates, parts of the day", "am Montag, am 5. Mai, am Abend, am Wochenende"],
+          ["{prep:im}", "months, seasons", "im Januar, im Winter"],
+          ["{prep:in der}", "the night", "in der Nacht"],
+          ["{prep:von … bis}", "a period", "von 9 bis 17 Uhr"],
+        ],
+      },
+      {
+        type: "examples",
+        items: [
+          { de: "Ich stehe {prep:um} 7 Uhr auf.", en: "I get up at 7 o'clock." },
+          { de: "Der Kurs beginnt {prep:am} Montag.", en: "The course starts on Monday." },
+          { de: "{prep:Im} Sommer ist es heiß.", en: "It is hot in summer." },
+        ],
+      },
+    ],
+    questions: [
+      c("zp1", "Der Kurs beginnt ___ 9 Uhr.", ["um", "am", "im", "in"], "um", "Clock time → um."),
+      c("zp2", "Ich habe ___ Montag Deutschkurs.", ["um", "am", "im", "in"], "am", "Days → am."),
+      c("zp3", "___ Juli fahren wir nach Hause.", ["Um", "Am", "Im", "In"], "Im", "Months → im."),
+      c("zp4", "Ich arbeite ___ Wochenende nicht.", ["am", "im", "um", "in"], "am", "am Wochenende."),
+      c("zp5", "Er schläft ___ der Nacht.", ["am", "im", "in", "um"], "in", "in der Nacht."),
+      c("zp6", "Mein Geburtstag ist ___ 5. Mai.", ["am", "im", "um", "in"], "am", "Dates → am."),
+    ],
+  },
+];
