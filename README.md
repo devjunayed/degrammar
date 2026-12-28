@@ -1,44 +1,73 @@
-# Grammatik-Training
+# Degrammar
 
-Next.js 16 + React 19 + TypeScript. German grammar by level (A1 to B2): 57 topics with curated lessons (colour-coded tables and sentences,
-sentence diagrams, timelines, decision charts, right/wrong comparisons), about 2,750 practice questions (at least 30 per topic; each round draws 10 at random), optional AI lessons and quizzes, weakness detection, spaced-repetition drill, dark mode.
-Single user, no login: progress is stored in the browser (localStorage).
+A German grammar practice web app for levels A1 to B2, with visual lessons, quizzes and spaced repetition, in English and Bengali.
 
-## Run
+**Live demo:** ADD_YOUR_LIVE_URL
+**Repository:** https://github.com/devjunayed/degrammar
+
+## Problems It Solves
+
+- Grammar rules such as cases and word order are hard to learn from text alone, so lessons use colour-coded tables and diagrams.
+- Learners often don't know what to revise, so the app finds weak topics and schedules reviews.
+- Bengali speakers can study with explanations in their own language.
+
+## Features
+
+- 57 topics from A1 to B2
+- About 2,750 practice questions, 10 per round
+- Lessons with tables, sentence diagrams, timelines and decision charts
+- Weak-area detection and spaced-repetition drill
+- English and Bengali interface
+- Optional AI-generated lessons and quizzes
+- "Report a mistake" button on every question
+- Dark mode and responsive layout
+- No login: progress is saved in the browser
+
+## Tech Stack
+
+| Technology | Why |
+|---|---|
+| Next.js 16 | Pages and server API routes in one project, so the API key stays on the server |
+| React 19 | Reusable components for lessons and quizzes |
+| TypeScript | Catches mistakes in a large set of lesson data |
+| localStorage | Saves progress without a database or accounts |
+| Anthropic API | Generates extra lessons and quizzes (optional) |
+
+## Dependencies
+
+- **Runtime:** next, react, react-dom
+- **Development:** typescript, @types/node, @types/react, @types/react-dom
+
+## Run Locally
+
+Requires Node.js 20.9 or newer.
+
 ```bash
+git clone https://github.com/devjunayed/degrammar.git
+cd degrammar
 npm install
-cp .env.example .env.local   # add ANTHROPIC_API_KEY to enable AI (optional)
-npm run dev                  # http://localhost:3000
-npm run typecheck
+cp .env.example .env.local
+npm run dev
 ```
 
-## Content
-- `lib/data/a1.ts`, `a2.ts`, `b1.ts`, `b2.ts` and `ext-*.ts`: topics. Each has `rule` (also used to ground the AI), `lesson` blocks
-  (`short`, `text`, `table`, `examples`, `slots`, `compare`, `timeline`, `flow`, `tip`, `warn`) and `questions` (`c(...)` choice, `t(...)` typed).
-- `lib/data/legacy.ts`: first batch of questions, titles and rules.
-- Verify all content against Duden or your course book. Every question has a "Report a mistake" button.
+Open http://localhost:3000.
 
-## How it works
-- `app/api/generate/route.ts`: server-side Anthropic API calls; `lib/validate.ts` drops malformed AI output.
-- `lib/store.ts`: mastery = accuracy over the last 20 answers per topic; Leitner boxes (due after 0/1/3/7/14/30 days).
-- Weakest areas: at least 3 recent answers and under 85% accuracy.
+To enable the AI features, add `ANTHROPIC_API_KEY` to `.env.local`. `ANTHROPIC_MODEL` is optional. Everything else works without a key.
 
-## Colour markup
-In any lesson string, `{akk:den Mann}` colours the words. Tags: nom, akk, dat, gen, verb, prep, conj, time, cause, manner, place, key.
-`lib/data/enhance.ts` adds one-line summaries, extra visuals and markup to the first batch of topics.
+## Challenges I Faced
 
-## Practice pool
-- Each topic has at least 30 questions. A round draws 10, preferring questions you have not seen or got wrong.
-- Most pools are generated from word lists (`lib/data/gen/core.ts`: nouns with gender and plural, verbs with all forms) so the answers are correct by construction. Hand-written lists are in `lib/data/gen/lists.ts`; the generators are in `lib/data/gen/generators.ts`.
-- Add words to the lists in `core.ts` to get more variation for free.
-- Reported questions are hidden from practice, tests, drill and AI quizzes. They can be restored from the footer of the home page.
+**Unreliable AI output**
+- Problem: a model can return broken or wrongly shaped JSON.
+- Solution: responses are parsed and validated, and invalid questions are dropped.
 
-## Language: English and Bengali
-- The EN | বাং switch is in the header. The choice is saved in the browser. No API key is needed for the language feature.
-- Everything is built in: the interface (`lib/i18n.tsx`), the summary and one-line rule of every topic (`lib/data/bn.ts`), all key rules (`lib/bn/rules.ts`), the lesson texts (`lib/bn/lesson1.ts`, `lesson2.ts`, `extra.ts`) and the explanation under every quiz question (`lib/bn/explain.ts` patterns plus `explain-exact.ts`).
-- German examples are never translated. A text without a Bengali version simply stays in English.
-- AI lessons and AI quizzes (optional, need a key) are written in Bengali when Bengali is selected.
+**Keeping a large question pool correct**
+- Problem: writing thousands of questions by hand invites errors.
+- Solution: most are generated from word lists containing genders, plurals and verb forms.
 
-## Responsive
-Tested at widths from 320 px to 1536 px in both languages (no horizontal scrolling), with touch targets of at least 44 px on touch devices, safe-area insets for notched phones, and a slim header in landscape.
-# degrammar
+**Damaged or outdated saved progress**
+- Problem: data in localStorage may come from an older version or be corrupted.
+- Solution: it is checked when loaded, and only correctly shaped entries are kept.
+
+## Links
+
+- [German dictionary (Duden)](https://www.duden.de) for checking content
