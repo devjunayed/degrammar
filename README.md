@@ -2,7 +2,7 @@
 
 A German grammar practice web app for levels A1 to B2, with visual lessons, quizzes and spaced repetition, in English and Bengali.
 
-**Live demo:** ADD_YOUR_LIVE_URL
+**Live demo:** https://degrammar.vercel.app
 **Repository:** https://github.com/devjunayed/degrammar
 
 ## Problems It Solves
